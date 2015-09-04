@@ -1,4 +1,4 @@
-# *  Led Uygulaması
+#  Led Uygulaması
 
     void setup() {
       Serial.begin(9600);
