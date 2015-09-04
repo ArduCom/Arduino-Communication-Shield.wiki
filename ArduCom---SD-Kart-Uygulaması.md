@@ -88,3 +88,68 @@
     void loop(void) {
     
     }    
+
+
+
+
+***
+
+# ArduCom - SD Karta bilgi yazma ve okuma
+
+
+
+    #include <SPI.h>
+    #include <SD.h>
+    
+    File myFile;
+    
+    void setup()
+    {
+      Serial.begin(9600);
+      Serial.print("kart tanımlanıyor...");
+      pinMode(6, OUTPUT);
+    
+      if (!SD.begin(6)) {
+        Serial.println("SD kart tanımlanmadi!");
+        return;
+      }
+      Serial.println("Tanimlanma tamamlandi.");
+    
+      // open the file. note that only one file can be open at a time,
+      // so you have to close this one before opening another.
+      myFile = SD.open("arduCom.txt", FILE_WRITE);
+    
+      // if the file opened okay, write to it:
+      if (myFile) {
+        Serial.print("Dosyaya yaziyorum arduCom.txt...");
+        myFile.println("testing 1, 2, 3.");
+        // close the file:
+        myFile.close();
+        Serial.println("yazdim.");
+      } else {
+        // if the file didn't open, print an error:
+        Serial.println("Dosya acarken hata olustu arduCom.txt");
+      }
+    
+      // re-open the file for reading:
+      myFile = SD.open("arduCom.txt");
+      if (myFile) {
+        Serial.println("arduCom.txt:");
+    
+        // read from the file until there's nothing else in it:
+        while (myFile.available()) {
+          Serial.write(myFile.read());
+        }
+        // close the file:
+        myFile.close();
+      } else {
+        // if the file didn't open, print an error:
+        Serial.println("Dosya acarken hata olustu arduCom.txt");
+      }
+    }
+    
+    void loop()
+    {
+     
+    }
+    
