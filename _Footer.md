@@ -1,1 +1,2 @@
-Deneyin!
+MicroSD Kartın kullanımı:
+
